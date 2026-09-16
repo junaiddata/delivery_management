@@ -57,6 +57,7 @@ class DeliveryOrder(models.Model):
         ('Shaban','Shaban'),
         ('SALESMAN', 'SALESMAN'),
         ('Rental', 'Rental'),
+        ('Ameen','Ameen'),
         
     ]
     DO_STATUS_CHOICES = [
@@ -150,6 +151,7 @@ class TransferOrder(models.Model):
         ('Fakheer', 'Fakheer'),
         ('Nizar', 'Nizar'),
         ('Sayyam', 'Sayyam'),
+        
 
     ]
     TRANSFER_STATUS_CHOICES = [
