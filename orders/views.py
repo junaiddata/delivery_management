@@ -316,10 +316,14 @@ def order_list(request):
         orders = orders.filter(driver=driver_filter)
 
     salesman = request.GET.get('salesman')
+    if salesman in ('None', 'null', 'undefined'):
+        salesman = None
     if salesman:
         orders = orders.filter(salesman=salesman)
 
     city = request.GET.get('city')
+    if city in ('None', 'null', 'undefined'):
+        city = None
     if city:
         orders = orders.filter(city=city)
 
@@ -340,8 +344,8 @@ def order_list(request):
 
 
     # Filter dropdown values should match the same dataset (only DOs starting with "1")
-    salesmen = DeliveryOrder.objects.filter(do_number__startswith='1').values_list('salesman', flat=True).distinct()
-    citys = DeliveryOrder.objects.filter(do_number__startswith='1').values_list('city', flat=True).distinct()
+    salesmen = DeliveryOrder.objects.filter(do_number__startswith='1').exclude(salesman__isnull=True).exclude(salesman='').values_list('salesman', flat=True).distinct()
+    citys = DeliveryOrder.objects.filter(do_number__startswith='1').exclude(city__isnull=True).exclude(city='').values_list('city', flat=True).distinct()
     areas = DeliveryOrder.objects.filter(do_number__startswith='1').exclude(area__isnull=True).exclude(area='').values_list('area', flat=True).distinct().order_by('area')
 
     vehicle_filter = request.GET.get('vehicle')
@@ -417,10 +421,14 @@ def non_one_order_list(request):
         orders = orders.filter(driver=driver_filter)
 
     salesman = request.GET.get('salesman')
+    if salesman in ('None', 'null', 'undefined'):
+        salesman = None
     if salesman:
         orders = orders.filter(salesman=salesman)
 
     city = request.GET.get('city')
+    if city in ('None', 'null', 'undefined'):
+        city = None
     if city:
         orders = orders.filter(city=city)
 
@@ -436,8 +444,8 @@ def non_one_order_list(request):
         )
 
     # Get distinct values for filters (only from non-one DOs)
-    salesmen = DeliveryOrder.objects.exclude(do_number__startswith='1').values_list('salesman', flat=True).distinct()
-    citys = DeliveryOrder.objects.exclude(do_number__startswith='1').values_list('city', flat=True).distinct()
+    salesmen = DeliveryOrder.objects.exclude(do_number__startswith='1').exclude(salesman__isnull=True).exclude(salesman='').values_list('salesman', flat=True).distinct()
+    citys = DeliveryOrder.objects.exclude(do_number__startswith='1').exclude(city__isnull=True).exclude(city='').values_list('city', flat=True).distinct()
 
     vehicle_filter = request.GET.get('vehicle')
     if vehicle_filter:
@@ -648,10 +656,14 @@ def export_orders_to_excel(request):
         orders = orders.filter(driver=driver_filter)
 
     salesman = request.GET.get('salesman')
+    if salesman in ('None', 'null', 'undefined'):
+        salesman = None
     if salesman:
         orders = orders.filter(salesman=salesman)
 
     city = request.GET.get('city')
+    if city in ('None', 'null', 'undefined'):
+        city = None
     if city:
         orders = orders.filter(city=city)
 
@@ -743,10 +755,14 @@ def export_orders_to_pdf(request):
         orders = orders.filter(driver=driver_filter)
 
     salesman = request.GET.get('salesman')
+    if salesman in ('None', 'null', 'undefined'):
+        salesman = None
     if salesman:
         orders = orders.filter(salesman=salesman)
 
     city = request.GET.get('city')
+    if city in ('None', 'null', 'undefined'):
+        city = None
     if city:
         orders = orders.filter(city=city)
 
