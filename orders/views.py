@@ -334,12 +334,13 @@ def order_list(request):
     # Apply search query
     search_query = request.GET.get('search_query', '').strip()
     if search_query:
-        # Filter by DO Number, Customer Name, or Mobile
+        # Filter by DO Number, Customer Name, Mobile, Invoice Number, or LPO
         orders = orders.filter(
             models.Q(do_number__icontains=search_query) |
             models.Q(customer_name__icontains=search_query) |
             models.Q(mobile_number__icontains=search_query)  |
-            models.Q(invoice_number__icontains=search_query)
+            models.Q(invoice_number__icontains=search_query) |
+            models.Q(lpo__icontains=search_query)
         )
 
 
@@ -675,12 +676,14 @@ def export_orders_to_excel(request):
     if vehicle_filter:
         orders = orders.filter(vehicle_id=vehicle_filter)
 
-    search_query = request.GET.get('search_query')
+    search_query = request.GET.get('search_query', '').strip()
     if search_query:
         orders = orders.filter(
             models.Q(do_number__icontains=search_query) |
             models.Q(customer_name__icontains=search_query) |
-            models.Q(mobile_number__icontains=search_query)
+            models.Q(mobile_number__icontains=search_query) |
+            models.Q(invoice_number__icontains=search_query) |
+            models.Q(lpo__icontains=search_query)
         )
 
     # Build DataFrame
@@ -774,13 +777,14 @@ def export_orders_to_pdf(request):
     if vehicle_filter:
         orders = orders.filter(vehicle_id=vehicle_filter)
 
-    search_query = request.GET.get('search_query')
+    search_query = request.GET.get('search_query', '').strip()
     if search_query:
         orders = orders.filter(
             models.Q(do_number__icontains=search_query) |
             models.Q(customer_name__icontains=search_query) |
             models.Q(mobile_number__icontains=search_query) |
-            models.Q(invoice_number__icontains=search_query)
+            models.Q(invoice_number__icontains=search_query) |
+            models.Q(lpo__icontains=search_query)
         )
 
     # ── Colors ──
